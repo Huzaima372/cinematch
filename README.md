@@ -139,6 +139,18 @@ Swagger docs: <http://localhost:8000/docs>
 | `GET /api/recommend/movie?movie_id=1&top_n=12` | Item-based CF (`movie_name=` also works) |
 | `GET /api/recommend/user?user_id=42&top_n=12&k_neighbors=10` | User-based CF with the viewer's profile |
 
+### Compare the two recommendation modes
+
+Use the same list length for both requests. First call
+`/api/recommend/movie?movie_id=1&top_n=5` and note the seed film.
+Then call `/api/recommend/user?user_id=42&top_n=5&k_neighbors=10` and inspect
+the viewer profile. Count how many titles appear in both lists.
+
+A small overlap is possible even when both endpoints work correctly. One ranks
+films against a single title, while the other uses a viewer’s rating history.
+See the [CineMatch project walkthrough](https://aneeqorax.site/work/cinematch/)
+for how these choices appear in the interface.
+
 ## Retraining / new data
 - **From the notebook's PKLs:** `python backend/scripts/export_from_pkl.py --pkl-dir path/to/pkls`
 - **From any ratings data:** write `backend/data/ratings.csv` (`user_id,movie_id,rating`) and
